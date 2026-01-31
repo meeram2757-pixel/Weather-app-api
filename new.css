@@ -1,0 +1,781 @@
+/* =====================================================
+   GLOBAL / RESET
+===================================================== */
+html, body { 
+    overflow-x:hidden; 
+    
+}
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+} */
+
+* {
+    background-size: cover;
+    background-position: center;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    /* background: linear-gradient(to right, #265669, #013c49); */
+    background-color: rgb(17, 17, 17);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background 0.5s ease;
+    height: 100vh;
+    display: flex;
+}
+
+
+/* =====================================================
+   SIDEBAR ( <aside class="sidebar"> )
+===================================================== */
+
+.sidebar {
+    flex-shrink: 0;
+    width: 50px;
+    height: 600px;
+    margin-left: 20px;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.sidebar .logo {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.sidebar i {
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+.sidebar i:hover{
+    opacity: 0.5;
+}
+#settingIcon{
+    margin-top: auto;
+    margin-bottom: 20px; 
+}
+
+/* =====================================================
+   MAIN CONTENT ( <main class="main-content"> )
+===================================================== */
+
+.main-content {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    /* border: 3px solid red; */
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.container {
+    padding: 20px 20px 0 20px;
+    display: block;
+    height: 95vh;
+    padding-left: 50px;
+    /* border: 1px solid green; */
+    
+}
+
+
+/* =====================================================
+   TOP HEADER ( Heading + Search )
+===================================================== */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    /* border: 1px solid yellow; */
+}
+
+.heading {
+    font-size: 20px;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.heading > span {
+    font-size: 25px;
+}
+
+#welcome {
+    opacity: 0.5;
+}
+
+
+/* =====================================================
+   SEARCH AREA
+===================================================== */
+
+.searches {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    align-items: center;
+    /* border: 1px solid purple; */
+}
+
+.search-bar {
+    display: flex;
+    margin-bottom: 20px;
+    width: 300px;
+    border-radius: 25px;
+}
+
+.search-bar input {
+    width: 70%;
+    padding: 5px 10px 5px 15px;
+    border: none;
+    font-size: 15px;
+    border-radius: 25px;
+    background: transparent;
+    border: 1px solid wheat;
+    color: white;
+}
+
+.search-bar button {
+    /* background: rgb(108, 109, 109); */
+    padding: 10px;
+    border: none;
+    color: #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 5px;
+
+    
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.search-bar button:hover {
+    /* background: #4b7781; */
+    background: rgba(255, 255, 255, 0.5);
+     transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   RECENT SEARCHES
+===================================================== */
+
+.recent-searches {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.recent-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.recent-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.clear-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.clear-btn.visible {
+    display: block;
+}
+
+.clear-btn:hover {
+    color: #ff6b6b;
+}
+
+
+/* =====================================================
+   ERROR & LOADING
+===================================================== */
+
+.error-message {
+    color:brown;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid #76d6eb;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+.spinner.hidden {
+    display: none;
+}
+
+
+/* =====================================================
+   WEATHER INFO
+===================================================== */
+
+.weather-info {
+    display: flex;
+    flex-direction:row;
+    width: 100%;
+    margin-top: 20px;
+    /* border: 1px solid rgb(243, 235, 235); */
+    gap: 50px;
+    height: 75%;
+}
+
+.weather-info h {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    /* border: 1px solid blue; */
+}
+
+.center-condition {
+    text-align: left;
+    /* border: 1px solid blue; */
+    height: 100%;
+    width: 70%;
+    align-content: center;
+    justify-items: center;
+    
+}
+
+.condition {
+    font-size: 4.8rem;
+    color: white;
+    
+}
+
+.condition i {
+    font-size: 5rem;
+    margin-left: 25px;
+}
+.condition-imge{
+    justify-items: right;
+    height:100%;
+    width: 30%;
+    /* border: 1px solid red; */
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px;
+}
+.con-bgimage{
+    display: flex;
+    flex-direction: row;
+    height: 45%;
+}
+#temperature {
+    font-size: 3rem;
+}
+
+
+/* =====================================================
+   BOTTOM LAYOUT
+===================================================== */
+
+.bottom-layout {
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    width: 80%;
+    overflow: hidden;
+    /* border: 1px solid rgb(199, 21, 158); */
+}
+
+
+/* =====================================================
+   FORECAST SECTION
+===================================================== */
+h3{
+    font-size: 1.5rem;
+}
+.forecast-section {
+    flex: 1;
+    min-width: 0;
+
+}
+
+.forecast-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.forecast-wrapper {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    scrollbar-width: none;
+    margin-left: 5px;
+    margin-right: 5px;
+    flex: 1;
+}
+
+.forecast-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.forecast-card {
+    min-width: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card .time {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.forecast-card .temp {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.scroll-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.scroll-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+/* =====================================================
+   DETAILS SECTION
+===================================================== */
+
+.details {
+    flex-direction: column;
+    gap: 15px;
+    flex: 0 0 250px;
+    display: flex;
+    
+}
+
+.details div {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 15px;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    width: 200px;
+    height: 100px;
+}
+
+.details div i {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    /* color: #76d6eb; */
+    padding-right: 10px;
+    display: block;
+    padding-bottom: 10px;
+}
+.detail-card {
+    text-align: center;
+    position: relative;
+    overflow: hidden; 
+    align-content: center;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5); 
+}
+
+.details .detail-card:first-child {
+    /* border: 2px solid red; */
+    height: 150px;
+}
+/* =====================================================
+   UTILITIES & ANIMATIONS
+===================================================== */
+
+.hidden {
+    display: none;
+}
+
+p {
+    grid-column: span 2;
+    text-align: center;
+    opacity: 0.6;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.weather-info:not(.hidden) {
+    animation: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+
+.hidden{
+    display: none !important;
+}
+/* Button in Search Bar */
+#saveLocationBtn {
+    background: none;
+    border: none;
+    color: gray;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: color 0.3s;
+}
+
+#saveLocationBtn:hover {
+    color: #ffeb3b;
+}
+
+/* Saved Locations Full Screen Overlay */
+.saved-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9); /* Dark background to cover the app */
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    padding: 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.saved-header {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#closeSavedBtn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+.saved-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.saved-item {
+    background: rgba(255, 255, 255, 0.1);
+    background-image: url("asset/fog.jpg");
+    background-size: cover;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.3s;
+    color:black;
+    position: relative;
+}
+.delete-saved-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: grey;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.delete-saved-btn:hover {
+    color: grey;
+    transform: scale(1.2);
+}
+/* .saved-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+} */
+
+
+/* =====================================================
+                      MODE
+===================================================== */
+/* Light Mode Styles */
+body.light-mode {
+    background: linear-gradient(to right, #4a6493, #8fb2e2); /* Light blue gradient */
+    color: #333; /* Dark text */
+}
+
+/* Change glass containers in light mode */
+body.light-mode .glass, 
+body.light-mode .search-bar,
+body.light-mode .detail-card {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+body.light-mode #cityInput {
+    color: #333;
+}
+
+body.light-mode .sidebar i,
+body.light-mode .search-bar i,
+body.light-mode .heading span {
+    color: #303030;
+}
+
+body.light-mode .saved-screen {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN (Tablets & Mobile)
+===================================================== */
+
+/* Tablet View (Screens under 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        padding-left: 20px; }
+
+    .weather-info {
+        flex-direction: column;
+        height: auto;
+        gap: 30px;
+    }
+
+    .bottom-layout {
+        width: 100%;
+    }
+
+    .details {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .details div {
+        width: 30%; 
+        min-width: 150px;
+    }
+}
+
+/* Mobile View (Screens under 768px) */
+@media (max-width: 768px) {
+   html, body {
+        /* flex-direction: column;
+        overflow-y: auto;
+        height: auto; */
+        height: auto !important; 
+        overflow-y: auto !important;
+        display: block;
+    }
+
+    .sidebar {
+       position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 20px !important;
+        margin: 0 !important;
+        border-radius: 20px 20px 0 0 !important;
+        flex-direction: row !important;
+        justify-content: space-around !important;
+        z-index: 9999 !important; 
+        background: rgba(236, 226, 226, 0.2) !important;
+        backdrop-filter: blur(20px) !important;
+    }
+    .main-content {
+        padding-bottom: 90px !important; 
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .sidebar .logo {
+        display: none; 
+    }
+
+    .sidebar nav {
+        flex-direction: row !important;
+        width: 100%;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0 !important;
+    }
+
+    #settingIcon {
+        /* margin: 0; */
+         /* Reset margins from desktop */
+         margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .main-content {
+        margin-bottom: 80px;
+    }
+
+    .top-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+     .recent-searches {
+        flex-wrap: wrap;
+        justify-content: center; 
+        gap: 8px; 
+        width: 100%;
+    }
+    .search-bar {
+        width: 90vw; 
+    }
+    /* Weather Visuals */
+    .con-bgimage {
+        flex-direction: column-reverse; 
+        height: auto;
+        align-items: center;
+    }
+
+    .condition-imge {
+        width: 100%;
+        height: 150px;
+        margin-bottom: 15px;
+    }
+    .center-condition {
+        width: 100%;
+    }
+    h3{
+        font-weight: 200;
+        font-size: 20px;
+        padding-left: 20px;
+    }
+    .condition {
+        font-size: 2.5rem; 
+        padding-left: 30px;
+    }
+
+    /* Details Section */
+    .details {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 70px;
+    }
+
+    .details div {
+        width: 80%; 
+        height: 60px;
+    
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        font-size: 1rem;
+    }
+
+    .details div i {
+        margin-bottom: 5px;
+        padding-bottom: 0;
+    }
+
+    .details .detail-card:first-child {
+        height: 100px;
+    }
+
+    /* Saved Locations Screen */
+    .saved-screen {
+        padding: 20px;
+    }
+
+    .saved-list {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
